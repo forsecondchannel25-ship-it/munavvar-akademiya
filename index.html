@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munavvar Akademiya — Islomiy ilmlar onlayn</title>
+<meta name="description" content="Islomiy ilmlarni Munavvar buvijon bilan o‘rganing: ketma-ket ochiladigan darslar, testlar va QR kodli sertifikat.">
+<meta name="theme-color" content="#0a110d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, dignified, warm — a madrasa reading room at dusk
+   IDEA: an illuminated manuscript: deep green binding, gold ornament, ivory leaves
+   PICTURE: a mihrab arch with an open Mushaf on a rehal, a hanging lantern, stars
+   COLOUR and TYPE: #0a110d green-black, gold #d6b46a, ivory #f4efe2; Cormorant Garamond titles, Manrope body, Amiri Arabic
+   LAYOUT: sticky header, hero split (text | arch), banded sections, cards in grids, SPA views by hash */
+:root{--bg:#0a110d;--bg2:#0f1a14;--panel:#13221a;--panel2:#182b21;--line:rgba(214,180,106,.22);--gold:#d6b46a;--gold2:#f0d79a;--ink:#f4efe2;--mute:#a9b5ab;--green:#2f8f5b;--red:#d9584c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(40px,6.4vw,74px)}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:26px}
+.ar{font-family:Amiri,serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(56px,8vw,110px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;font-size:15px;margin-bottom:16px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.lead{color:var(--mute);font-size:18px;max-width:620px}
+.gold{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px Manrope,sans-serif;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1405;box-shadow:0 10px 30px rgba(214,180,106,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn.full{width:100%}
+.btn:focus-visible,input:focus-visible,.pay:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,17,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:74px}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:26px;letter-spacing:.06em}
+.logo small{display:block;font:600 11px Manrope;letter-spacing:.18em;color:var(--gold);margin-top:-4px}
+.links{display:flex;gap:26px;margin-left:auto;font-weight:600;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.acts{display:flex;gap:10px;align-items:center}
+.acts .btn{min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;width:46px;height:44px;cursor:pointer;font-size:20px}
+.userchip{display:flex;align-items:center;gap:10px;font-weight:700}
+.userchip i{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b1405;display:grid;place-items:center;font-style:normal}
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(50px,7vw,90px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--gold2);display:block}
+.hero p{margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.stat{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.stat b{font-size:22px;color:var(--gold2);font-family:"Cormorant Garamond",serif}
+.stat span{color:var(--mute);font-size:14px;line-height:1.3}
+.arch{position:relative;aspect-ratio:4/4.6;max-height:620px;margin:0 auto;width:100%}
+.arch svg{width:100%;height:100%}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.twinkle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+/* ornament divider */
+.orn{height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23d6b46a' stroke-opacity='.35'%3E%3Cpath d='M0 14h18M38 14h18'/%3E%3Crect x='21' y='7' width='14' height='14' transform='rotate(45 28 14)'/%3E%3C/g%3E%3C/svg%3E") repeat-x center;opacity:.8}
+/* curriculum */
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.subj{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:22px 20px;position:relative;overflow:hidden}
+.subj .ic{width:64px;height:64px;border-radius:18px;background:rgba(214,180,106,.12);display:grid;place-items:center;margin-bottom:16px;font-size:30px;color:var(--gold2)}
+.subj h3{font-size:24px;margin-bottom:6px}
+.subj p{color:var(--mute);font-size:14.5px;margin:0 0 14px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(47,143,91,.18);color:#7fd6a4}
+.tag.soon{background:rgba(255,255,255,.06);color:var(--mute)}
+/* about */
+.about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:start}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pt{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pt .n{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold);line-height:1}
+.pt h3{font-size:22px;margin:10px 0 6px}
+.pt p{color:var(--mute);margin:0;font-size:14.5px}
+.teacher{margin-top:26px;display:flex;gap:18px;align-items:center;background:linear-gradient(90deg,rgba(214,180,106,.12),transparent);border:1px solid var(--line);border-radius:20px;padding:18px}
+.teacher .av{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b4a39,#13221a);border:2px solid var(--gold);display:grid;place-items:center}
+/* course */
+.course-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:end}
+.buybox{background:linear-gradient(180deg,#1c3126,#13221a);border:1px solid var(--gold);border-radius:24px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.price{font-family:"Cormorant Garamond",serif;font-size:46px;color:var(--gold2);line-height:1}
+.price small{font:600 15px Manrope;color:var(--mute);margin-left:6px}
+.feat{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.feat li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(47,143,91,.25);color:#7fd6a4;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.lessons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.lesson:hover{transform:translateY(-4px);border-color:var(--gold)}
+.lesson .cover{aspect-ratio:4/3;position:relative}
+.lesson .cover svg{width:100%;height:100%}
+.lesson .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lesson .num{font-size:13px;font-weight:800;color:var(--gold)}
+.lesson h3{font-size:22px}
+.lesson .meta{color:var(--mute);font-size:13.5px;display:flex;gap:12px;margin-top:auto}
+.state{position:absolute;top:12px;left:12px;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:99px;background:rgba(10,17,13,.78);border:1px solid var(--line)}
+.state.free{color:#7fd6a4}.state.lock{color:var(--mute)}.state.done{background:var(--green);color:#fff;border-color:transparent}.state.open{color:var(--gold2)}
+/* certificate */
+.certwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:50px;align-items:center}
+.cert{background:#f7f1e3;color:#1f2a22;border-radius:18px;padding:clamp(20px,3vw,34px);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45);outline:2px solid #b8933f;outline-offset:-12px}
+.cert::after{content:"";position:absolute;inset:18px;border:1px solid rgba(184,147,63,.5);border-radius:8px;pointer-events:none}
+.cert .ct{text-align:center}
+.cert .ct small{font-weight:800;letter-spacing:.2em;font-size:11px;color:#8a6a24}
+.cert h3{font-size:clamp(28px,3.6vw,40px);color:#1f2a22;margin:6px 0}
+.cert .nm{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.4vw,38px);color:#7a5a1a;border-bottom:1px solid rgba(184,147,63,.5);display:inline-block;padding:0 20px 4px;margin:10px 0}
+.cert .row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:20px;font-size:13px}
+.seal{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#c79b3f,#8a6a24);display:grid;place-items:center;color:#fff7e0;font:800 10px Manrope;text-align:center;line-height:1.2;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+.qr{width:84px;height:84px;background:#fff;padding:6px;border-radius:8px}
+/* faq */
+.faq{display:grid;gap:12px;margin-top:34px;max-width:860px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px 22px}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 18px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:46px 0 30px;color:var(--mute);font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:30px}
+footer h4{color:var(--ink);margin:0 0 12px;font-size:15px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:var(--gold2)}
+.copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;margin-top:10px;font-size:13.5px}
+/* views */
+.view{display:none;min-height:calc(100vh - 74px)}
+.view.on{display:block}
+.panel{max-width:480px;margin:clamp(30px,6vw,70px) auto;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,38px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.panel h2{font-size:38px;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 16px;font:500 16px Manrope}
+input::placeholder{color:#6d7a70}
+.err{color:#ff9b8f;font-size:14px;min-height:20px;margin-top:10px}
+.small{color:var(--mute);font-size:14px;margin-top:16px;text-align:center}
+.small a{color:var(--gold2);font-weight:700}
+.dash{padding:clamp(30px,5vw,60px) 0}
+.progress{height:12px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .6s}
+.lessonview{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:clamp(24px,4vw,50px) 0}
+.player{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#06100b;border:1px solid var(--line);position:relative;display:grid;place-items:center;text-align:center}
+.player .pl{width:86px;height:86px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#1b1405;font-size:32px;margin:0 auto 14px;box-shadow:0 0 0 12px rgba(214,180,106,.15)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.side a.li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;font-weight:600}
+.side a.li:hover{background:var(--panel2)}
+.side a.li.cur{background:rgba(214,180,106,.12);color:var(--gold2)}
+.side a.li .d{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:rgba(255,255,255,.07)}
+.side a.li.ok .d{background:var(--green);color:#fff}
+.side a.li.lk{opacity:.5}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:20px}
+.notes ul{margin:10px 0 0;padding-left:20px;color:#d9dfd6}
+.notes li{margin:6px 0}
+.q{margin-top:18px}
+.q p{font-weight:700;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15.5px Manrope;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok{border-color:var(--green);background:rgba(47,143,91,.2)}
+.opt.bad{border-color:var(--red);background:rgba(217,88,76,.18)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(3,7,5,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:26px;padding:26px;position:relative;animation:pop .3s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.pay{min-height:64px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:800 17px Manrope;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.pay.sel{border-color:var(--gold);background:rgba(214,180,106,.12)}
+.pay i{width:12px;height:12px;border-radius:50%;border:2px solid var(--mute)}
+.pay.sel i{border-color:var(--gold);background:var(--gold)}
+.sum{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:14px 0;margin:6px 0 16px}
+.demo{font-size:13px;color:#e9c77a;background:rgba(214,180,106,.1);border-radius:12px;padding:10px 12px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;z-index:120;background:var(--ink);color:#0a110d;font-weight:700;padding:14px 22px;border-radius:99px;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:1100px){.lessons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.about .wrap,.course-head,.certwrap,.lessonview{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:860px){.links{display:none}.links.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,18px) 16px}.links.open a{padding:12px 0;border-bottom:1px solid var(--line)}.burger{display:block}.acts .ghostlink{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.arch{max-width:420px}}
+@media(max-width:700px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lessons{grid-template-columns:minmax(0,1fr)}.grid5,.pts{grid-template-columns:minmax(0,1fr)}.acts .btn.primary{padding:0 14px}.nav{gap:12px}.logo{font-size:22px}.pays{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a href="#" class="logo" aria-label="Munavvar Akademiya — bosh sahifa">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#d6b46a" stroke-width="1.8"><rect x="9" y="9" width="22" height="22" rx="2"/><rect x="9" y="9" width="22" height="22" rx="2" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="5" fill="#d6b46a" fill-opacity=".25"/></g></svg>
+   <span>MUNAVVAR<small>AKADEMIYA</small></span></a>
+  <nav class="links" id="links">
+   <a href="#dastur">O‘quv dasturi</a><a href="#biz">Biz haqimizda</a><a href="#darslar">Darslar</a><a href="#sertifikat">Sertifikat</a>
+  </nav>
+  <div class="acts" id="acts"></div>
+  <button class="burger" id="burger" aria-label="Menyu" type="button">☰</button>
+ </div>
+</header>
+
+<main id="home" class="view on">
+ <section class="hero">
+  <div class="wrap">
+   <div>
+    <span class="eyebrow">Onlayn islomiy akademiya</span>
+    <h1>Islomiy ilmlarni <em>Munavvar buvijon bilan</em> o‘rganing</h1>
+    <p class="lead">Qisqa, tushunarli va mehr bilan tayyorlangan darslar. Har bir dars oldingisini tugatgach ochiladi, oxirida esa QR kodli rasmiy sertifikat beriladi.</p>
+    <div class="cta"><a class="btn primary" href="#darslar">Darslarni ko‘rish</a><a class="btn ghost" href="#royxat" data-guest>Hisob ochish</a></div>
+    <div class="stats">
+     <div class="stat"><b>5</b><span>ketma-ket<br>dars</span></div>
+     <div class="stat"><b>▶</b><span>video dars<br>va test</span></div>
+     <div class="stat"><b>QR</b><span>tasdiqlangan<br>sertifikat</span></div>
+    </div>
+   </div>
+   <div class="arch" aria-hidden="true">
+    <svg viewBox="0 0 400 460">
+     <defs>
+      <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a2b"/><stop offset="1" stop-color="#0e1a13"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#f0d79a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#efe6cf"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#e7dcc1"/></linearGradient>
+      <pattern id="geo" width="40" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#d6b46a" stroke-opacity=".14"><rect x="12" y="12" width="16" height="16"/><rect x="12" y="12" width="16" height="16" transform="rotate(45 20 20)"/></g></pattern>
+     </defs>
+     <path d="M40 460V190C40 95 110 30 200 18c90 12 160 77 160 172v270z" fill="url(#ag)" stroke="#d6b46a" stroke-width="3"/>
+     <path d="M40 460V190C40 95 110 30 200 18c90 12 160 77 160 172v270z" fill="url(#geo)"/>
+     <path d="M62 460V196c0-80 60-138 138-150 78 12 138 70 138 150v264" fill="none" stroke="#d6b46a" stroke-opacity=".45" stroke-width="1.5"/>
+     <circle cx="200" cy="300" r="190" fill="url(#glow)"/>
+     <g class="float">
+      <line x1="200" y1="18" x2="200" y2="96" stroke="#d6b46a" stroke-width="2"/>
+      <path d="M182 96h36l-6 12h-24z" fill="#d6b46a"/>
+      <path d="M186 108h28c6 18 6 40 0 58h-28c-6-18-6-40 0-58z" fill="#f0d79a" fill-opacity=".9"/>
+      <path d="M200 112v50M190 116c-3 14-3 32 0 46M210 116c3 14 3 32 0 46" stroke="#b8933f" stroke-width="1.5" fill="none"/>
+      <path d="M188 166h24l-4 10h-16z" fill="#d6b46a"/>
+      <circle cx="200" cy="138" r="40" fill="url(#glow)"/>
+     </g>
+     <g class="twinkle" fill="#f0d79a"><circle cx="110" cy="130" r="2.5"/><circle cx="300" cy="150" r="2"/><circle cx="270" cy="95" r="1.6"/><circle cx="130" cy="210" r="1.8"/></g>
+     <path d="M286 112a20 20 0 1 0 14 34 16 16 0 1 1-14-34z" fill="#f0d79a" class="twinkle" style="animation-delay:1s"/>
+     <!-- rehal -->
+     <path d="M110 410l90-60 90 60-14 10-76-50-76 50z" fill="#7a4f25"/>
+     <path d="M132 420l68-46 68 46" stroke="#5a3818" stroke-width="10" fill="none"/>
+     <!-- open book -->
+     <path d="M200 352c-30-14-62-18-96-12l-8 52c34-6 70-2 104 14z" fill="url(#pg)" stroke="#b8933f" stroke-width="1.5"/>
+     <path d="M200 352c30-14 62-18 96-12l8 52c-34-6-70-2-104 14z" fill="url(#pg)" stroke="#b8933f" stroke-width="1.5"/>
+     <path d="M200 352v54" stroke="#b8933f" stroke-width="1.5"/>
+     <g stroke="#2f5a43" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M118 352c24-3 46-1 68 6M116 364c24-3 46-1 68 6M114 376c24-3 46-1 68 6M214 358c22-7 44-9 68-6M216 370c22-7 44-9 68-6M218 382c22-7 44-9 68-6"/></g>
+     <rect x="40" y="430" width="320" height="30" fill="#0a110d" opacity=".5"/>
+    </svg>
+   </div>
+  </div>
+ </section>
+ <div class="orn"></div>
+
+ <section class="band" id="dastur">
+  <div class="wrap">
+   <span class="eyebrow">O‘quv dasturi</span>
+   <h2>Beshta asosiy yo‘nalish</h2>
+   <p class="lead">Dastur bosqichma-bosqich tuzilgan: avval Qur’onni to‘g‘ri o‘qishni, keyin dinimiz asoslarini o‘rganamiz.</p>
+   <div class="grid5" id="subjects"></div>
+  </div>
+ </section>
+
+ <section class="band about" id="biz">
+  <div class="wrap">
+   <div>
+    <span class="eyebrow">Biz haqimizda</span>
+    <h2>Ilm — mehr bilan, tartib bilan</h2>
+    <p class="lead" style="margin-top:18px">Munavvar Akademiya — oilaviy ruhdagi onlayn maktab. Darslarni Munavvar buvijon olib boradilar: sodda tilda, shoshilmasdan, har bir mavzuni misollar bilan tushuntirib.</p>
+    <div class="teacher">
+     <div class="av"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="16" r="9" fill="#d6b46a"/><path d="M6 42c2-10 8-15 16-15s14 5 16 15z" fill="#d6b46a"/><path d="M11 16c0-8 5-13 11-13s11 5 11 13c0 3-1 6-2 8-1-7-4-11-9-11s-8 4-9 11c-1-2-2-5-2-8z" fill="#f0d79a"/></svg></div>
+     <div><b style="font-size:18px">Munavvar buvijon</b><div style="color:var(--mute);font-size:14.5px">Qur’on va tajvid ustozi. Ko‘p yillik tajriba, minglab shogirdlar duosi.</div></div>
+    </div>
+   </div>
+   <div class="pts">
+    <div class="pt"><div class="n">01</div><h3>Tizimli yondashuv</h3><p>Har bir dars oldingisiga tayanadi. Mavzular adashtirmaydigan tartibda beriladi.</p></div>
+    <div class="pt"><div class="n">02</div><h3>Qisqa va tushunarli</h3><p>Darslar 10–15 daqiqa. Charchatmaydi, telefondan ham bemalol ko‘rish mumkin.</p></div>
+    <div class="pt"><div class="n">03</div><h3>Test va nazorat</h3><p>Har darsdan so‘ng qisqa test. To‘g‘ri javob bersangiz, keyingi dars ochiladi.</p></div>
+    <div class="pt"><div class="n">04</div><h3>Yoshi kattalar uchun qulay</h3><p>Katta harflar, oddiy tugmalar va tinch dizayn — buvijon va bobojonlar uchun ham qulay.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="darslar">
+  <div class="wrap">
+   <div class="course-head">
+    <div>
+     <span class="eyebrow">Mavjud kurs</span>
+     <h2>Tajvid: boshlang‘ich kurs</h2>
+     <p class="lead" style="margin-top:14px">Qur’onni to‘g‘ri o‘qishning birinchi qadamlari: tajvid nima, tovush va harf, maxraj va nutq a’zolari. 1-dars bepul — sinab ko‘ring.</p>
+    </div>
+    <div class="buybox">
+     <div class="price" id="priceTxt"></div>
+     <ul class="feat"><li>Bir martalik to‘lov, oylik obunasiz</li><li>Umrbod kirish — istalgan vaqtda qayta ko‘rasiz</li><li>Ketma-ket ochiladigan darslar va testlar</li><li>Kurs oxirida QR kodli sertifikat</li></ul>
+     <button class="btn primary full" id="buyBtn" type="button"></button>
+    </div>
+   </div>
+   <div class="lessons" id="lessons"></div>
+  </div>
+ </section>
+
+ <section class="band about" id="sertifikat">
+  <div class="wrap certwrap">
+   <div class="cert" id="sampleCert"></div>
+   <div>
+    <span class="eyebrow">Sertifikat</span>
+    <h2>Har kim tekshira oladigan sertifikat</h2>
+    <p class="lead" style="margin-top:16px">Kursni tugatganingizda ismingiz yozilgan sertifikat beriladi. Unda seriya raqami va QR kod bor — uni chop etish yoki telefonda ko‘rsatish mumkin.</p>
+    <div class="cta" style="margin-top:26px"><a class="btn primary" href="#darslar">Kursga yozilish</a><a class="btn ghost" href="#tekshirish">Sertifikatni tekshirish</a></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="savollar">
+  <div class="wrap">
+   <span class="eyebrow">Savollar</span>
+   <h2>Ko‘p beriladigan savollar</h2>
+   <div class="faq">
+    <details><summary>Darslarni qanday ko‘raman?</summary><p>Hisob ochasiz, so‘ng «Darslar» bo‘limidan 1-darsni bepul boshlaysiz. Telefon, planshet yoki kompyuterdan ko‘rish mumkin.</p></details>
+    <details><summary>To‘lov qanday amalga oshiriladi?</summary><p>Bir marta to‘laysiz — Click, Payme, Uzum yoki bank kartasi orqali. Shundan so‘ng kurs sizga umrbod ochiq bo‘ladi, oylik to‘lov yo‘q.</p></details>
+    <details><summary>Nega keyingi dars ochilmayapti?</summary><p>Darslar ketma-ket ochiladi. Oldingi darsni ko‘rib, testini topshirganingizdan so‘ng keyingisi avtomatik ochiladi.</p></details>
+    <details><summary>Sertifikat qachon beriladi?</summary><p>Barcha 5 ta darsni tugatganingizdan so‘ng shaxsiy kabinetingizda sertifikat paydo bo‘ladi.</p></details>
+   </div>
+  </div>
+ </section>
+</main>
+
+<section id="v-login" class="view"><div class="wrap"><div class="panel">
+ <h2>Kirish</h2><p style="color:var(--mute);margin:0">Darslaringizni davom ettirish uchun hisobingizga kiring.</p>
+ <form id="fLogin" novalidate><label for="lPhone">Telefon raqam</label><input id="lPhone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+ <label for="lPass">Parol</label><input id="lPass" type="password" autocomplete="current-password" placeholder="Parolingiz">
+ <div class="err" id="lErr"></div><button class="btn primary full" type="submit">Kirish</button></form>
+ <p class="small">Hisobingiz yo‘qmi? <a href="#royxat">Hisob ochish</a></p></div></div></section>
+
+<section id="v-reg" class="view"><div class="wrap"><div class="panel">
+ <h2>Hisob ochish</h2><p style="color:var(--mute);margin:0">Bir daqiqada ro‘yxatdan o‘ting va 1-darsni bepul boshlang.</p>
+ <form id="fReg" novalidate><label for="rName">Ism va familiya</label><input id="rName" autocomplete="name" placeholder="Masalan: Dilnoza Karimova">
+ <label for="rPhone">Telefon raqam</label><input id="rPhone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+ <label for="rPass">Parol</label><input id="rPass" type="password" autocomplete="new-password" placeholder="Kamida 6 ta belgi">
+ <div class="err" id="rErr"></div><button class="btn primary full" type="submit">Hisob ochish</button></form>
+ <p class="small">Hisobingiz bormi? <a href="#kirish">Kirish</a></p></div></div></section>
+
+<section id="v-cab" class="view"><div class="wrap dash" id="cab"></div></section>
+<section id="v-lesson" class="view"><div class="wrap" id="lessonBox"></div></section>
+<section id="v-verify" class="view"><div class="wrap"><div class="panel" style="max-width:560px">
+ <h2>Sertifikatni tekshirish</h2><p style="color:var(--mute);margin:0">Sertifikatdagi seriya raqamini kiriting.</p>
+ <form id="fVer" novalidate><label for="vNum">Seriya raqami</label><input id="vNum" placeholder="MA-2026-00000" autocomplete="off"><div class="err" id="vErr"></div><button class="btn primary full" type="submit">Tekshirish</button></form>
+ <div id="vRes"></div></div></div></section>
+
+<footer>
+ <div class="wrap">
+  <div><div class="logo" style="margin-bottom:12px"><span>MUNAVVAR<small>AKADEMIYA</small></span></div><p style="margin:0;max-width:380px">Islomiy ilmlarni sodda va tartibli o‘rgatuvchi oilaviy onlayn akademiya.</p></div>
+  <div><h4>Bo‘limlar</h4><a href="#dastur">O‘quv dasturi</a><a href="#biz">Biz haqimizda</a><a href="#darslar">Darslar</a><a href="#sertifikat">Sertifikat</a></div>
+  <div><h4>Hisob</h4><a href="#kirish">Kirish</a><a href="#royxat">Hisob ochish</a><a href="#kabinet">Shaxsiy kabinet</a><a href="#tekshirish">Sertifikatni tekshirish</a></div>
+  <div class="copy">© <span id="yr"></span> Munavvar Akademiya. Barcha huquqlar himoyalangan.</div>
+ </div>
+</footer>
+
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="mbox">
+ <button class="x" type="button" data-close aria-label="Yopish">✕</button>
+ <h3 id="payTitle" style="font-size:32px;margin-right:40px">Kursni sotib olish</h3>
+ <p style="color:var(--mute);margin:6px 0 14px">Tajvid: boshlang‘ich kurs — 5 ta dars, umrbod kirish.</p>
+ <div class="sum"><span>Jami to‘lov</span><b class="price" style="font-size:34px" id="sumTxt"></b></div>
+ <b>To‘lov usulini tanlang</b>
+ <div class="pays" id="pays"></div>
+ <button class="btn primary full" id="payGo" type="button">To‘lash</button>
+ <div class="demo">Sayt hozir sinov rejimida: haqiqiy pul yechilmaydi, to‘lov tizimi keyin ulanadi.</div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PRICE=199000,fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+const SUBJ=[["Tajvid","Qur’onni qoidalari bilan, chiroyli o‘qish",1,"ق"],["Aqida","Ishonch asoslari — manbalar asosida",0,"ع"],["Fiqh","Tahorat, namoz, ro‘za, zakot va haj",0,"ف"],["Arab tili","Alifbodan to‘g‘ri o‘qishgacha",0,"ض"],["Hadis va Siyrat","Payg‘ambarimiz ﷺ hayoti va so‘zlari",0,"ح"]];
+const L=[
+ {t:"Muqaddima",ar:"مقدمة",min:12,d:"Qur’on qanday kitob, qiroat nima va nega har bir harfni to‘g‘ri talaffuz qilish muhim.",
+  n:["«Qur’on» so‘zining ma’nosi — qiroat.","Qiroatda oyatlarni to‘g‘ri talaffuz bilan o‘qish muhim.","Arab tilini tushunmagan kishi ham tilovat qilsa, ibodat savobini oladi.","Qur’onning har bir harfiga o‘nta savob va’da qilingan."],
+  q:[["«Qur’on» so‘zining ma’nosi nima?","Qiroat",["Kitob","Duo"]],["Qur’on oyatlarini Payg‘ambarimizga kim yetkazgan?","Jabroil alayhissalom",["Sahobalar","Muso alayhissalom"]],["Qur’onning har bir harfiga nechta savob va’da qilingan?","O‘nta",["Bitta","Yuzta"]]]},
+ {t:"Tajvid nima?",ar:"تجويد",min:14,d:"Tajvid so‘zining ma’nosi, uni o‘rganish va unga amal qilishning hukmi hamda dalillari.",
+  n:["«Tajvid» — «javvada» so‘zidan: yaxshilash, chiroyli qilish.","Tajvidni mukammal o‘rganish — farzi kifoya.","Qur’on o‘qishda tajvidga amal qilish — farzi ayn.","Tajvid 3 qismda o‘rganiladi: maxraj, sifat va tajvid qoidalari."],
+  q:[["«Tajvid» qaysi arabcha so‘zdan olingan?","«Javvada»",["«Tartil»","«Qiroat»"]],["Tajvidni mukammal o‘rganish hukmi qanday?","Farzi kifoya",["Farzi ayn","Makruh"]],["Tajvid necha qismga bo‘lib o‘rganiladi?","3 qismga",["2 qismga","5 qismga"]]]},
+ {t:"Tovush va harf",ar:"حروف",min:13,d:"Tovush qanday hosil bo‘ladi, unli va undosh tovushlar, harakatlar va hijoiy harflar.",
+  n:["Tovush havo qatlamining tebranishidan hosil bo‘ladi.","Arab tilida 6 ta unli: 3 qisqa (fatha, zamma, kasra) va 3 mad harfi.","28 ta undosh tovush harflar bilan ifodalanadi.","Arab alifbosida 29 ta hijoiy harf bor."],
+  q:[["Arab tilida nechta undosh tovush bor?","28 ta",["29 ta","6 ta"]],["Qisqa unlilar qaysilar?","Fatha, zamma, kasra",["Alif, vov, yo","Sukun, tashdid, mad"]],["Hijoiy harflar nechta?","29 ta",["28 ta","30 ta"]]]},
+ {t:"Maxraj va sifat",ar:"مخرج",min:15,d:"Harflarning chiqish joyi — maxraj, ularning xususiyati — sifat va nutq a’zolari.",
+  n:["«Maxraj» — chiqish joyi degani.","Imom Ibnul Jazariy 29 harfni 17 maxrajga jamlagan.","Maxraj 2 turli: muhaqqoq va muqoddar.","Sifat 2 turli: lozim va oriz."],
+  q:[["«Maxraj» so‘zining ma’nosi nima?","Chiqish joyi",["Kirish joyi","O‘qish usuli"]],["29 harf nechta maxrajga jamlangan?","17 ta",["14 ta","29 ta"]],["Muqoddar maxrajdan qaysi harflar chiqadi?","3 ta mad harfi",["28 ta undosh","Faqat nun va mim"]]]},
+ {t:"Halqum nutq a’zolari",ar:"حلق",min:12,d:"Halqumning uch qismi, tovush paychalari va hiqildoq tog‘ayining vazifalari.",
+  n:["Halqum 3 qismdan iborat: tubi, o‘rtasi, yuqorisi.","Halqum tubida tovush paychalari joylashgan.","Tovush paychalari yopilganda jarangli, ochiqda jarangsiz tovushlar hosil bo‘ladi.","Halqum o‘rtasida hiqildoq tog‘ayi joylashgan."],
+  q:[["Halqum necha qismdan iborat?","3 qismdan",["2 qismdan","4 qismdan"]],["Halqum tubida nima joylashgan?","Tovush paychalari",["Hiqildoq tog‘ayi","Laklik (tilcha)"]],["Jarangsiz tovushlar qachon hosil bo‘ladi?","Tovush paychalari ochiq bo‘lganda",["Paychalar yopilganda","Til tanglayga tekkanda"]]]}];
+// ---------- storage (demo: brauzer xotirasida) ----------
+const S={get(k,d){try{const v=localStorage.getItem('mun_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mun_'+k,JSON.stringify(v))}catch(e){}}};
+let mem={users:S.get('users',{}),session:S.get('session',null)};
+const save=()=>{S.set('users',mem.users);S.set('session',mem.session)};
+const me=()=>mem.session&&mem.users[mem.session]?mem.users[mem.session]:null;
+const normPhone=p=>p.replace(/[^\d]/g,'').replace(/^(?!998)(\d{9})$/,'998$1');
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p'+[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+// ---------- access rules ----------
+function status(i){const u=me();const done=u?u.done:[];if(done.includes(i))return 'done';if(i===0)return u?'open':'free';
+ if(!u||!u.paid)return 'lock';return done.includes(i-1)?'open':'lock'}
+// ---------- covers ----------
+function cover(i,big){const hues=[["#1f4a35","#0e2219"],["#24443a","#0f1f1a"],["#2c3f2a","#121c12"],["#1d3c44","#0d1c20"],["#3b3524","#18150d"]][i];
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cg${i}${big?'b':''}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hues[0]}"/><stop offset="1" stop-color="${hues[1]}"/></linearGradient>
+ <pattern id="cp${i}${big?'b':''}" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(${i*9})"><g fill="none" stroke="#d6b46a" stroke-opacity=".16"><rect x="15" y="15" width="20" height="20"/><rect x="15" y="15" width="20" height="20" transform="rotate(45 25 25)"/><circle cx="25" cy="25" r="4"/></g></pattern></defs>
+ <rect width="400" height="300" fill="url(#cg${i}${big?'b':''})"/><rect width="400" height="300" fill="url(#cp${i}${big?'b':''})"/>
+ <circle cx="200" cy="150" r="96" fill="#0a110d" fill-opacity=".45" stroke="#d6b46a" stroke-opacity=".6" stroke-width="2"/><circle cx="200" cy="150" r="84" fill="none" stroke="#d6b46a" stroke-opacity=".3" stroke-dasharray="3 6"/>
+ <text x="200" y="175" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="${L[i].ar.length>4?56:66}" fill="#f0d79a">${L[i].ar}</text>
+ <text x="372" y="282" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="54" fill="#d6b46a" fill-opacity=".35">${i+1}</text></svg>`}
+// ---------- renderers ----------
+function renderHeader(){const u=me();
+ $('#acts').innerHTML=u?`<a class="userchip" href="#kabinet" title="Shaxsiy kabinet"><i>${esc(u.name.trim()[0]||'?').toUpperCase()}</i><span class="ghostlink">Kabinet</span></a><button class="btn ghost ghostlink" id="out" type="button">Chiqish</button>`
+  :`<a class="btn ghost ghostlink" href="#kirish">Kirish</a><a class="btn primary" href="#royxat">Hisob ochish</a>`;
+ const o=$('#out');if(o)o.onclick=()=>{mem.session=null;save();toast('Hisobdan chiqdingiz');go('#');};
+ document.querySelectorAll('[data-guest]').forEach(e=>e.style.display=u?'none':'')}
+function renderSubjects(){$('#subjects').innerHTML=SUBJ.map(s=>`<div class="subj"><div class="ic ar">${s[3]}</div><h3>${s[0]}</h3><p>${s[1]}</p><span class="tag ${s[2]?'':'soon'}">${s[2]?'Hozir ochiq':'Tez orada'}</span></div>`).join('')}
+function renderLessons(){const lab={free:'Bepul',open:'Ochiq',lock:'🔒 Yopiq',done:'✓ Tugatildi'};
+ $('#lessons').innerHTML=L.map((l,i)=>{const st=status(i);return `<a class="lesson" href="#dars-${i+1}"><div class="cover">${cover(i)}<span class="state ${st}">${lab[st]}</span></div><div class="body"><span class="num">${i+1}-dars</span><h3>${l.t}</h3><span style="color:var(--mute);font-size:14px">${l.d}</span><div class="meta"><span>▶ ${l.min} daqiqa</span><span>✎ 3 savol</span></div></div></a>`}).join('');
+ const u=me();$('#priceTxt').innerHTML=`${fmt(PRICE)}<small>so‘m</small>`;
+ const b=$('#buyBtn');if(u&&u.paid){b.textContent='Kurs sizda ochiq — davom etish';b.onclick=()=>go('#kabinet')}else{b.textContent='Kursni sotib olish';b.onclick=openPay}}
+function certHTML(name,serial,date){return `<div class="ct"><small>BITIRUV SERTIFIKATI</small><h3>Tajvid: boshlang‘ich kurs</h3><div style="font-size:14px;color:#5a5340">Ushbu sertifikat egasi</div><div class="nm">${esc(name)}</div><div style="font-size:14px;color:#5a5340;max-width:420px;margin:0 auto">Munavvar Akademiyaning 5 darsdan iborat kursini muvaffaqiyatli tamomladi.</div></div>
+ <div class="row"><div><b>Seriya:</b> ${esc(serial)}<br><b>Sana:</b> ${esc(date)}<br><span style="color:#8a6a24">munavvar.academy/#tekshirish</span></div><div class="seal">RASMIY<br>MUHR</div>${qrSVG(serial)}</div>`}
+function qrSVG(t){ // decorative code pattern from serial (real QR keyin ulanadi)
+ let h=0;for(const c of t)h=(h*131+c.charCodeAt(0))>>>0;const n=17;let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<5&&y<5)||(x>n-6&&y<5)||(x<5&&y>n-6);let on;
+  if(f){const lx=x>n-6?x-(n-5):x,ly=y>n-6?y-(n-5):y;on=lx==0||ly==0||lx==4||ly==4||(lx==2&&ly==2)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ return `<svg class="qr" viewBox="0 0 ${n} ${n}" aria-label="Sertifikat kodi"><g fill="#1f2a22">${r}</g></svg>`}
+function renderCab(){const u=me();if(!u){go('#kirish');return}
+ const done=u.done.length,pct=Math.round(done/L.length*100);
+ let next=L.findIndex((_,i)=>!u.done.includes(i));
+ $('#cab').innerHTML=`<span class="eyebrow">Shaxsiy kabinet</span><h2>Assalomu alaykum, ${esc(u.name.split(' ')[0])}!</h2>
+ <div class="side" style="margin-top:24px"><b>Tajvid: boshlang‘ich kurs</b> <span class="tag ${u.paid?'':'soon'}" style="margin-left:8px">${u.paid?'Sotib olingan':'Faqat 1-dars bepul'}</span>
+ <div class="progress"><i style="width:${pct}%"></i></div><div style="color:var(--mute);font-size:14px">${done} / ${L.length} dars tugatildi</div>
+ <div class="cta" style="margin-top:16px">${next>=0?`<a class="btn primary" href="#dars-${next+1}">${done?'Davom etish':'Boshlash'}: ${next+1}-dars</a>`:''}${!u.paid?`<button class="btn ghost" type="button" id="cabBuy">Kursni sotib olish</button>`:''}</div></div>
+ ${u.cert?`<h3 style="margin:34px 0 14px">Sizning sertifikatingiz</h3><div class="cert" style="max-width:640px">${certHTML(u.name,u.cert.serial,u.cert.date)}</div>`:`<p style="color:var(--mute);margin-top:24px">Barcha darslarni tugatganingizda bu yerda sertifikatingiz paydo bo‘ladi.</p>`}`;
+ const cb=$('#cabBuy');if(cb)cb.onclick=openPay}
+function renderLesson(i){const u=me(),l=L[i];
+ if(!u){toast('Darsni ko‘rish uchun avval hisob oching');go('#royxat');return}
+ const st=status(i);
+ if(st==='lock'){if(!u.paid){toast(`${i+1}-dars yopiq: kursni sotib oling`);go('#darslar');setTimeout(openPay,350)}else{toast(`Avval ${i}-darsni tugating`);go('#dars-'+i)}return}
+ const side=L.map((x,k)=>{const s=status(k);return `<a class="li ${k===i?'cur':''} ${s==='done'?'ok':''} ${s==='lock'?'lk':''}" href="#dars-${k+1}"><span class="d">${s==='done'?'✓':s==='lock'?'🔒':k+1}</span>${x.t}</a>`}).join('');
+ $('#lessonBox').innerHTML=`<div class="lessonview"><div>
+  <a href="#darslar" style="color:var(--mute);font-weight:600">← Barcha darslar</a>
+  <h2 style="margin:12px 0 16px">${i+1}-dars. ${l.t}</h2>
+  <div class="player"><div style="position:absolute;inset:0;opacity:.35">${cover(i,1)}</div><div style="position:relative"><div class="pl">▶</div><b>Video dars</b><div style="color:var(--mute);font-size:14px">Video tez orada joylanadi</div></div></div>
+  <div class="notes"><b style="font-size:18px">Dars xulosasi</b><ul>${l.n.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="notes" id="quiz"><b style="font-size:18px">Qisqa test</b><div style="color:var(--mute);font-size:14px">Barcha savollarga to‘g‘ri javob bersangiz, dars tugatilgan hisoblanadi.</div><div id="qs"></div></div>
+ </div><aside><div class="side"><b style="display:block;margin:4px 8px 10px">Kurs mundarijasi</b>${side}</div></aside></div>`;
+ let right=0,answered=0;const qs=$('#qs');
+ l.q.forEach((q,k)=>{const opts=[q[1],...q[2]].sort(()=>Math.random()-.5);const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=(k+1)+'. '+q[0];d.append(p);
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.onclick=()=>{d.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add('ok')});
+   if(o===q[1])right++;else b.classList.add('bad');answered++;if(answered===l.q.length)finish()};d.append(b)});qs.append(d)});
+ function finish(){const box=document.createElement('div');box.style.marginTop='18px';
+  if(right===l.q.length){const usr=me();if(!usr.done.includes(i))usr.done.push(i);
+   if(usr.done.length===L.length&&!usr.cert){const n=Object.values(mem.users).filter(x=>x.cert).length+1;usr.cert={serial:'MA-2026-'+String(10000+Math.floor(Math.random()*89999)),date:new Date().toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'})}}
+   save();box.innerHTML=`<div style="color:#7fd6a4;font-weight:800;font-size:18px">Barakalla! Dars tugatildi ✓</div>`;
+   const nb=document.createElement('a');nb.className='btn primary';nb.style.marginTop='12px';
+   if(i<L.length-1){nb.href='#dars-'+(i+2);nb.textContent=`Keyingi: ${i+2}-dars →`}else{nb.href='#kabinet';nb.textContent='Sertifikatni ko‘rish ★'}box.append(nb);renderHeader()}
+  else{box.innerHTML=`<div style="color:#ff9b8f;font-weight:800">${right} / ${l.q.length} to‘g‘ri. Darsni yana bir ko‘rib, qayta urinib ko‘ring.</div>`;const rb=document.createElement('button');rb.type='button';rb.className='btn ghost';rb.style.marginTop='12px';rb.textContent='Qayta topshirish';rb.onclick=()=>renderLesson(i);box.append(rb)}
+  $('#quiz').append(box)}}
+// ---------- payment ----------
+let method='Click';
+function openPay(){const u=me();if(!u){toast('Avval hisob oching');go('#royxat');return}if(u.paid){toast('Kurs sizda allaqachon ochiq');return}
+ $('#sumTxt').textContent=fmt(PRICE)+' so‘m';
+ $('#pays').innerHTML=['Click','Payme','Uzum','Bank kartasi'].map(m=>`<button class="pay ${m===method?'sel':''}" type="button" data-m="${m}"><i></i>${m}</button>`).join('');
+ $('#pays').querySelectorAll('.pay').forEach(b=>b.onclick=()=>{method=b.dataset.m;$('#pays').querySelectorAll('.pay').forEach(x=>x.classList.toggle('sel',x===b))});
+ $('#payModal').classList.add('on');setTimeout(()=>$('#payGo').focus(),50)}
+function closePay(){$('#payModal').classList.remove('on')}
+$('#payModal').addEventListener('click',e=>{if(e.target.id==='payModal'||e.target.hasAttribute('data-close'))closePay()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closePay()});
+$('#payGo').onclick=()=>{const b=$('#payGo');b.disabled=true;b.textContent=method+' orqali to‘lanmoqda…';
+ setTimeout(()=>{const u=me();u.paid=true;u.payMethod=method;u.paidAt=Date.now();save();b.disabled=false;b.textContent='To‘lash';closePay();toast('To‘lov qabul qilindi! Kurs umrbod ochildi ✓');renderLessons();if(location.hash==='#kabinet')renderCab()},1300)};
+// ---------- forms ----------
+$('#fReg').onsubmit=async e=>{e.preventDefault();const n=$('#rName').value.trim(),ph=normPhone($('#rPhone').value),pw=$('#rPass').value;const er=$('#rErr');
+ if(n.length<2)return er.textContent='Ismingizni kiriting';if(ph.length<12)return er.textContent='Telefon raqamni to‘liq kiriting';if(pw.length<6)return er.textContent='Parol kamida 6 ta belgidan iborat bo‘lsin';
+ if(mem.users[ph])return er.textContent='Bu raqam bilan hisob bor. «Kirish» ni bosing.';
+ mem.users[ph]={name:n,phone:ph,pass:await hash(pw),paid:false,done:[],created:Date.now()};mem.session=ph;save();er.textContent='';e.target.reset();toast('Xush kelibsiz! 1-dars siz uchun ochiq');go('#kabinet')};
+$('#fLogin').onsubmit=async e=>{e.preventDefault();const ph=normPhone($('#lPhone').value),pw=$('#lPass').value,u=mem.users[ph];const er=$('#lErr');
+ if(!u||u.pass!==await hash(pw))return er.textContent='Telefon raqam yoki parol noto‘g‘ri';mem.session=ph;save();er.textContent='';e.target.reset();toast('Xush kelibsiz!');go('#kabinet')};
+$('#fVer').onsubmit=e=>{e.preventDefault();const v=$('#vNum').value.trim().toUpperCase();const f=Object.values(mem.users).find(u=>u.cert&&u.cert.serial===v);
+ $('#vErr').textContent=v?'':'Seriya raqamini kiriting';if(!v){$('#vRes').innerHTML='';return}
+ $('#vRes').innerHTML=f?`<div class="demo" style="color:#7fd6a4;background:rgba(47,143,91,.15);margin-top:16px;font-size:15px">✓ Sertifikat haqiqiy.<br><b>${esc(f.name)}</b> — Tajvid: boshlang‘ich kurs, ${esc(f.cert.date)}</div>`:`<div class="demo" style="color:#ff9b8f;background:rgba(217,88,76,.12);margin-top:16px;font-size:15px">Bunday seriya raqamli sertifikat topilmadi.</div>`};
+// ---------- router ----------
+const VIEWS={'#kirish':'v-login','#royxat':'v-reg','#kabinet':'v-cab','#tekshirish':'v-verify'};
+function go(h){if(location.hash===h||(h==='#'&&!location.hash))route();else location.hash=h}
+function route(){const h=location.hash;$('#links').classList.remove('open');
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ const m=/^#dars-(\d)$/.exec(h);
+ if(VIEWS[h]){if(h==='#kirish'&&me()){go('#kabinet');return}$('#'+VIEWS[h]).classList.add('on');if(h==='#kabinet')renderCab();scrollTo(0,0)}
+ else if(m&&+m[1]>=1&&+m[1]<=L.length){$('#v-lesson').classList.add('on');renderLesson(+m[1]-1);if($('#v-lesson').classList.contains('on'))scrollTo(0,0)}
+ else{$('#home').classList.add('on');renderLessons();const t=h&&h.length>1&&document.getElementById(h.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),0);else if(!h)scrollTo(0,0)}
+ renderHeader()}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$('#yr').textContent=new Date().getFullYear();
+$('#sampleCert').innerHTML=certHTML('Dilnoza Karimova','MA-2026-00042','14-mart, 2026');
+renderSubjects();route();
+}
+</script>
+</body>
+</html>
